@@ -297,6 +297,18 @@ el panel muestra los tipos de Gestión sin editarlos.
 - Una orden sin `gestion_event_id` es de antes de conectarlo: QR con el código
   pelado, que el lector no reconoce. Esas se cargaron a mano en Gestión.
 
+**Píxel de BLUR y API de Conversiones** (`lib/pixel-blur.ts`, `lib/meta-capi.ts`,
+`supabase/migration_festival_meta_capi.sql`). El píxel 999072999344305 corre
+junto al de Manso, con `trackSingle` para no mezclar. El Purchase sale dos
+veces con el mismo `event_id` (id de la orden) y Meta deduplica: del navegador
+(`PixelCompra`, una vez por orden) y del servidor en `alCobrar` (MP y cripto),
+que es el confiable. `_fbp`, `_fbc` (o el `?fbclid=` guardado por `PixelBlur`),
+IP y user agent se guardan en la orden en `/api/festival/compra`, porque el
+webhook de MP no los trae. Si Meta falla, lo reintenta el cron de conciliar
+dentro de los 7 días que acepta. La transferencia se cobra en Gestión y **no
+manda Purchase**. `autoConfig` va en false: los eventos automáticos de Meta
+contaban cada click como Lead.
+
 **Recuperar las entradas** (`/blurfestival/mis-entradas`, `lib/festival-recuperar.ts`):
 la persona pone su mail y recibe un mail con el link a cada compra pagada. Si el
 mail **no tiene compra pagada** se le dice ("No tenemos entradas con ese mail",

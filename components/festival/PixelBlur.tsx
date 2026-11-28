@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { activarPixelBlur, pixelBlur } from '@/lib/pixel-blur';
+import { activarPixelBlur, pixelBlur, recordarFbclid } from '@/lib/pixel-blur';
 
 /**
  * Píxel de Meta propio de BLUR (/blurfestival). Ver `lib/pixel-blur.ts`: el del
@@ -19,6 +19,7 @@ export function PixelBlur() {
 
   // Habilita el píxel mientras este componente esté montado (borrador y admins no lo montan).
   useEffect(() => {
+    recordarFbclid();
     activarPixelBlur(true);
     return () => activarPixelBlur(false);
   }, []);

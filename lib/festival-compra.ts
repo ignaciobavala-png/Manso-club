@@ -6,6 +6,7 @@ import { getMPPaymentClient, getMPPreferenceClient } from '@/lib/mercadopago';
 import { confirmarEnGestion, liberarEnGestion, urlTransferenciaGestion } from '@/lib/gestion-entradas';
 import QRCode from 'qrcode';
 import { MARCA_MAIL, filaLogoMail, filaTexturaMail } from '@/lib/festival-mail-marca';
+import { enviarPurchaseMeta } from '@/lib/meta-capi';
 import type { FestivalConfig, MedioPago } from '@/lib/types/festival';
 
 /**
@@ -65,6 +66,13 @@ export interface OrdenFestival {
   comprobante_aviso_at: string | null;
   /** La persona apretó "Ya transferí": una declaración, no un pago. */
   transferencia_declarada_at: string | null;
+  /** Para la API de Conversiones de Meta, guardados al armar la orden (`lib/meta-capi.ts`). */
+  meta_fbp: string | null;
+  meta_fbc: string | null;
+  meta_ip: string | null;
+  meta_ua: string | null;
+  meta_url: string | null;
+  meta_enviado_at: string | null;
   created_at: string;
 }
 
@@ -344,10 +352,14 @@ export async function emitirOrden(supabase: SupabaseClient, orden: OrdenFestival
   return Boolean(ok);
 }
 
-/** Lo que sigue a emitir: avisar a Gestión que la orden se pagó y mandar el mail. */
+/**
+ * Lo que sigue a emitir: avisar a Gestión que la orden se pagó, mandar el mail
+ * y el Purchase a Meta (API de Conversiones; si falla lo reintenta el cron).
+ */
 async function alCobrar(supabase: SupabaseClient, orden: OrdenFestival) {
   await confirmarGestion(supabase, orden);
   await enviarMailTickets(supabase, orden);
+  await enviarPurchaseMeta(supabase, orden);
 }
 
 /**

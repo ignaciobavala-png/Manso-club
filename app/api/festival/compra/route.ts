@@ -4,6 +4,7 @@ import { getCotizacionDolar } from '@/lib/dolar';
 import { leerConfig, leerEntradas } from '@/lib/festival';
 import { adminFestival, crearPreferenciaMP, leerOrden, mediosDePago, type ItemOrden } from '@/lib/festival-compra';
 import { ErrorGestion, eventoGestion, reservarEnGestion, ventaEnGestion } from '@/lib/gestion-entradas';
+import { SITE_URL } from '@/lib/constants';
 import type { FestivalEntrada, MedioPago } from '@/lib/types/festival';
 
 interface CompraRequest {
@@ -11,9 +12,32 @@ interface CompraRequest {
   email: string;
   metodo: MedioPago;
   items: Array<{ id: string; cantidad: number }>;
+  /** `fbc` armado en el navegador desde `?fbclid=`, si no hay cookie `_fbc`. */
+  fbc?: string | null;
+  url?: string;
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FBP = /^fb\.\d\.\d+\.\d+$/;
+const FBC = /^fb\.\d\.\d+\.[\w-]{1,500}$/;
+
+/**
+ * Lo que la API de Conversiones de Meta necesita para atribuir la venta y que
+ * solo existe ahora, con el comprador del otro lado: el webhook de Mercado
+ * Pago llega desde los servidores de MP. Ver `lib/meta-capi.ts`.
+ */
+function datosMeta(request: NextRequest, body: CompraRequest) {
+  const fbp = request.cookies.get('_fbp')?.value;
+  const fbc = request.cookies.get('_fbc')?.value ?? body.fbc ?? undefined;
+  const url = typeof body.url === 'string' && body.url.startsWith(SITE_URL) ? body.url.slice(0, 500) : null;
+  return {
+    meta_fbp: fbp && FBP.test(fbp) ? fbp : null,
+    meta_fbc: fbc && FBC.test(fbc) ? fbc : null,
+    meta_ip: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || null,
+    meta_ua: request.headers.get('user-agent')?.slice(0, 500) || null,
+    meta_url: url,
+  };
+}
 
 /**
  * Cuánto ocupa cupo en Gestión una compra con Mercado Pago o cripto que no se
@@ -151,6 +175,7 @@ export async function POST(request: NextRequest) {
       total_usd: totalUsd,
       cotizacion,
       gestion_event_id: conGestion ? eventoGestion() : null,
+      ...datosMeta(request, body),
     })
     .select('id')
     .single();

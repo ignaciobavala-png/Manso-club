@@ -33,6 +33,14 @@ MP_PUBLIC_KEY=APP_USR-xxxxxxxxx       # solo si se usa Checkout Bricks en el fro
 MP_WEBHOOK_SECRET=xxxxxxxxx           # obligatoria para acreditar pagos
 ```
 
+### Meta — API de Conversiones (píxel de BLUR)
+```
+META_CAPI_TOKEN=EAAxxxxxxxxx          # Administrador de eventos → píxel BLUR → Configuración → API de Conversiones → Generar token
+META_TEST_EVENT_CODE=TESTxxxx         # solo mientras se prueba ("Probar eventos"); sacarla después
+META_GRAPH_VERSION=v24.0              # opcional
+```
+Sin `META_CAPI_TOKEN` el Purchase sale solo del navegador. Ver `lib/meta-capi.ts`.
+
 Las credenciales viven **en variables de entorno de Vercel**, no en la tabla `configuracion`.
 Después de cargarlas hace falta un redeploy: Vercel no las inyecta en un deployment ya corriendo.
 

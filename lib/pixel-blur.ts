@@ -38,6 +38,10 @@ function listo(): boolean {
   const w = window as Ventana;
   if (!w.fbq || !activo) return false;
   if (!w.__pixelBlur) {
+    // Sin "eventos automáticos": Meta adivina Lead/Contact con cada click en un
+    // botón o link (COMPRAR, WhatsApp, el chat) y eso inflaba el Lead. Tiene
+    // que ir antes del init. Los eventos de BLUR son solo los de este archivo.
+    w.fbq('set', 'autoConfig', false, PIXEL_BLUR);
     w.fbq('init', PIXEL_BLUR);
     w.__pixelBlur = true;
   }
@@ -47,7 +51,7 @@ function listo(): boolean {
 /**
  * Manda un evento al píxel de BLUR. Resuelve `true` si salió; `false` si el
  * píxel no estuvo disponible en 10 s (adblock, borrador, admin). `eventID`
- * sirve para deduplicar contra la API de conversiones si algún día se suma.
+ * deduplica contra la API de Conversiones (`lib/meta-capi.ts`).
  */
 export function pixelBlur(evento: EventoBlur, params?: ParamsEvento, eventID?: string): Promise<boolean> {
   if (typeof window === 'undefined') return Promise.resolve(false);
@@ -71,4 +75,31 @@ export function pixelBlur(evento: EventoBlur, params?: ParamsEvento, eventID?: s
       resolve(false);
     }, 10000);
   });
+}
+
+const CLAVE_FBC = 'blur-fbc';
+
+/**
+ * Si se llegó desde un anuncio (`?fbclid=`), guarda el `fbc` con el formato de
+ * Meta. El píxel escribe la cookie `_fbc` solo, pero si lo bloquean o se pierde
+ * esa cookie, la API de Conversiones necesita igual el click para atribuir.
+ */
+export function recordarFbclid() {
+  try {
+    const fbclid = new URLSearchParams(window.location.search).get('fbclid');
+    if (fbclid) localStorage.setItem(CLAVE_FBC, `fb.1.${Date.now()}.${fbclid}`);
+  } catch {
+    /* sin storage */
+  }
+}
+
+/** El `fbc` para mandar al armar la orden: la cookie del píxel o el guardado. */
+export function fbcGuardado(): string | null {
+  const cookie = document.cookie.match(/(?:^|;\s*)_fbc=([^;]+)/)?.[1];
+  if (cookie) return decodeURIComponent(cookie);
+  try {
+    return localStorage.getItem(CLAVE_FBC);
+  } catch {
+    return null;
+  }
 }

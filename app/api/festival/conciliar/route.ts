@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { ORDEN_REDES } from '@/lib/cripto-redes';
 import { adminFestival, confirmarGestion, enviarMailTickets, sincronizarRed, vencerOrdenes } from '@/lib/festival-compra';
+import { reintentarPurchasesMeta } from '@/lib/meta-capi';
 
 export const maxDuration = 60;
 
@@ -53,5 +54,8 @@ export async function GET(request: Request) {
     .limit(20);
   for (const orden of sinMail ?? []) await enviarMailTickets(supabase, orden);
 
-  return NextResponse.json({ ok: true, redes, gestion: sinConfirmar?.length ?? 0, mails: sinMail?.length ?? 0 });
+  // Purchases que Meta no recibió (API de Conversiones caída o sin token en su momento).
+  const meta = await reintentarPurchasesMeta(supabase);
+
+  return NextResponse.json({ ok: true, redes, gestion: sinConfirmar?.length ?? 0, mails: sinMail?.length ?? 0, meta });
 }

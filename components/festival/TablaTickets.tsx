@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { FestivalEntrada, MedioPago } from '@/lib/types/festival';
 import { useTextos } from './Idioma';
 import { formatArs } from '@/lib/precios';
-import { pixelBlur } from '@/lib/pixel-blur';
+import { fbcGuardado, pixelBlur } from '@/lib/pixel-blur';
 
 /**
  * Tabla de venta (modelo Passline): una fila por tipo de entrada. Solo las que
@@ -119,6 +119,9 @@ export function TablaTickets({
           email,
           metodo,
           items: seleccion,
+          // Para la API de Conversiones; `_fbp` y `_fbc` llegan además como cookies.
+          fbc: fbcGuardado(),
+          url: window.location.href,
         }),
       });
       const data = await res.json().catch(() => ({}));
