@@ -28,6 +28,11 @@ export const leerConfig = cache(async (): Promise<FestivalConfig | null> => {
   const { data } = await supabase.from('festival_config').select('*').eq('id', 1).maybeSingle();
   if (!data) return null;
   const config = { ...CONFIG_FESTIVAL_VACIA, ...(data as FestivalConfig) };
+  // El panel guardó "Delta, San Fernando " con un espacio al final y se
+  // arrastraba a títulos, descripciones, llms.txt y el JSON-LD
+  // ("San Fernando , Buenos Aires"). Se limpia acá, una vez para todos.
+  config.lugar = config.lugar?.trim() || null;
+  config.direccion = config.direccion?.trim() || null;
   return enIdioma(config, await leerIdioma(), ['bajada', 'aviso', 'lema', 'vision']);
 });
 

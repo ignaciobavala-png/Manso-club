@@ -413,7 +413,18 @@ El dominio oficial es **mansoclub.com.ar** (`SITE_URL` en `lib/constants.ts`).
 `manso.club` aparecía en el código pero nunca fue de Manso: da 404.
 
 - Canonical: el root layout pone `canonical: './'` con `metadataBase`, así que
-  cada ruta se canoniza sola. No poner una URL fija ahí.
+  cada ruta se canoniza sola. No poner una URL fija ahí. **Excepción: la home**,
+  donde `./` se resuelve a `/index`; `app/page.tsx` fija `canonical: '/'` y
+  `/index` redirige a `/` (`next.config.ts`).
+- Lo que tiene que leer Google se resuelve en el servidor: `/producto/[id]` y
+  `/agenda` eran `'use client'` con fetch en `useEffect` y el HTML traía
+  "Cargando…". Ahora `page.tsx` trae los datos y le pasa props al componente
+  cliente (`ProductoDetalle`, `AgendaCliente`); en la agenda el cliente solo
+  vuelve a pedir si hay sesión, para sumar lo de registrados y miembros.
+- El sitemap no lleva `lastModified` inventado: sin fecha real (rutas fijas,
+  productos), ninguna. El festival usa `festival_config.updated_at`.
+- Cabeceras de seguridad en `next.config.ts` (sin CSP a propósito: GTM, Ads,
+  Mercado Pago y los embeds necesitan una lista probada).
 - Open Graph: usar `og({ title, description })` de `lib/seo.ts`. Next
   **reemplaza** el `openGraph` del layout en vez de mezclarlo, y sin el helper
   la página pierde imagen, siteName y url al compartirse.

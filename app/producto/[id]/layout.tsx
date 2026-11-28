@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import { cache } from 'react';
 import { notFound } from 'next/navigation';
-import { createSupabaseAnon } from '@/lib/supabase';
+import { getProducto } from './datos';
 import { og, OG_IMAGE, descripcion } from '@/lib/seo';
 import { SITE_URL } from '@/lib/constants';
 import { JsonLd } from '@/components/SEO/JsonLd';
@@ -9,18 +8,6 @@ import { JsonLd } from '@/components/SEO/JsonLd';
 interface Props {
   params: Promise<{ id: string }>;
 }
-
-// La metadata y el layout piden el mismo producto: `cache` hace una sola consulta.
-const getProducto = cache(async (id: string) => {
-  const supabase = createSupabaseAnon();
-  const { data } = await supabase
-    .from('productos')
-    .select('nombre, descripcion, imagenes_urls, precio, moneda, stock, visibilidad')
-    .eq('id', id)
-    .eq('active', true)
-    .maybeSingle();
-  return data;
-});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
@@ -53,11 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/**
- * La ficha es un client component que busca el producto en el navegador, así
- * que sin este chequeo un id inexistente respondía 200 con la página vacía y
- * Google la indexaba. Acá se resuelve en el servidor: 404 de verdad.
- */
+/** Un id inexistente o inactivo responde 404 de verdad, no una ficha vacía. */
 export default async function ProductoLayout({ children, params }: Props & { children: React.ReactNode }) {
   const { id } = await params;
   const producto = await getProducto(id);

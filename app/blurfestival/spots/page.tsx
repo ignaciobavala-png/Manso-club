@@ -29,9 +29,9 @@ export default async function FestivalSpots() {
       deco={DECO.spots}
       className="flex-1 px-4 sm:px-7 pt-6 sm:pt-10 pb-20 sm:pb-24 fest-entra"
     >
-      <p className="fest-rotulo mb-8">
-        <EscribeTexto texto={t.spots.titulo} />
-      </p>
+      <h1 className="fest-rotulo mb-8">
+        <EscribeTexto texto={t.spots.titulo} /><span className="sr-only"> · BLUR Festival</span>
+      </h1>
 
       {spots.length === 0 ? (
         <p className="fest-mono text-sm opacity-60">{t.spots.pronto}</p>

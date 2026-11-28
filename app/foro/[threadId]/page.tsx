@@ -1,10 +1,37 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { createSupabaseAnon, createSupabaseServer } from '@/lib/supabase'
 import { getForoPermisos } from '@/lib/foro/permisos'
 import { ParticleBackground } from '@/components/Home/ParticleBackground'
 import ThreadView from '@/components/Foro/ThreadView'
+import { og, descripcion } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
+
+// Sin esto cada post heredaba el título y la descripción de la home, y Google
+// los veía como copias de ella.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ threadId: string }>
+}): Promise<Metadata> {
+  const { threadId } = await params
+  const { data: thread } = await createSupabaseAnon()
+    .from('foro_threads')
+    .select('titulo, cuerpo')
+    .eq('id', threadId)
+    .maybeSingle()
+
+  if (!thread) return { title: 'Foro | Manso Club' }
+
+  const title = `${thread.titulo} | Foro Manso Club`
+  const description = descripcion(thread.cuerpo) ?? `${thread.titulo}, en el foro de la comunidad de Manso Club.`
+  return {
+    title,
+    description,
+    openGraph: og({ title, description }),
+  }
+}
 
 export default async function ThreadPage({
   params,

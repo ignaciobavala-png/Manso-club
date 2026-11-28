@@ -27,6 +27,8 @@ export default async function FestivalLineup() {
       deco={DECO.lineup}
       className="flex-1 px-4 sm:px-7 pt-6 sm:pt-10 pb-20 sm:pb-24 fest-entra"
     >
+      {/* La página es solo los nombres, sin rótulo: el h1 va oculto. */}
+      <h1 className="sr-only">{t.lineup.titulo} · BLUR Festival</h1>
       {lineup.length === 0 ? (
         <p className="fest-mono text-sm opacity-60">{t.lineup.pronto}</p>
       ) : (

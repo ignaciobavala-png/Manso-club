@@ -7,6 +7,13 @@ import { PorQueManso } from "@/components/Home/PorQueManso";
 import { RandomGalleryPlaceholders } from "@/components/Home/RandomGalleryPlaceholders";
 import { Newsletter } from "@/components/Home/Newsletter";
 import { AppPromoModal } from "@/components/ui/AppPromoModal";
+import type { Metadata } from "next";
+
+// El `canonical: './'` del layout, en la raíz, se resuelve a `/index`: la home
+// se declaraba duplicada de una URL que no existe en ningún link. Acá va fijo.
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export const revalidate = 30;
 

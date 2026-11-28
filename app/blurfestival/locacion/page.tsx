@@ -11,7 +11,7 @@ import { leerTextos } from '@/lib/festival-idioma-servidor';
 export async function generateMetadata(): Promise<Metadata> {
   const [{ t }, config] = await Promise.all([leerTextos(), leerConfig()]);
   if (!config) return { title: t.locacion.titulo };
-  return { title: t.locacion.titulo, description: descripcion(`Cómo llegar a ${MARCA_SEO} Festival en Manso Club${config.lugar ? `, ${config.lugar}` : ''}. ${resumenFestival(config)}`) };
+  return { title: t.locacion.titulo, description: descripcion(`Cómo llegar a ${MARCA_SEO} Festival${config.lugar ? `, en ${config.lugar}` : ''}. ${resumenFestival(config)}`) };
 }
 
 /**
@@ -36,9 +36,9 @@ export default async function FestivalLocacion() {
       deco={DECO.locacion}
       className="flex-1 px-4 sm:px-7 pt-6 sm:pt-10 pb-20 sm:pb-24 fest-entra"
     >
-      <p className="fest-rotulo mb-8">
-        <EscribeTexto texto={t.locacion.titulo} />
-      </p>
+      <h1 className="fest-rotulo mb-8">
+        <EscribeTexto texto={t.locacion.titulo} /><span className="sr-only"> · BLUR Festival</span>
+      </h1>
 
       {datos.length > 0 ? (
         <dl className="max-w-4xl grid sm:grid-cols-3 border-t border-[var(--fest-texto)]/15">

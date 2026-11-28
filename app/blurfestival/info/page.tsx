@@ -39,12 +39,16 @@ export default async function FestivalInfo() {
     >
       {faq.length === 0 ? (
         <>
-          <p className="fest-rotulo mb-8">
-            {t.info.titulo}
-          </p>
+          <h1 className="fest-rotulo mb-8">
+            {t.info.titulo}<span className="sr-only"> · BLUR Festival</span>
+          </h1>
           <p className="fest-mono text-sm opacity-60">{t.muyPronto}</p>
         </>
       ) : (
+        <>
+        {/* Con preguntas cargadas no hay rótulo visible: el h1 queda para los
+            buscadores y los lectores de pantalla. */}
+        <h1 className="sr-only">{t.info.titulo} · BLUR Festival</h1>
         <div className="columns-1 md:columns-2 lg:columns-3 [column-gap:56px]">
           {faq.map(p => (
             <article key={p.id} className="break-inside-avoid mb-8">
@@ -57,6 +61,7 @@ export default async function FestivalInfo() {
             </article>
           ))}
         </div>
+        </>
       )}
       {config.email && faq.length > 0 && (
         <p className="mt-6 fest-mono text-[11px] uppercase tracking-[0.25em] opacity-60">

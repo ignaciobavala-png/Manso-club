@@ -3,6 +3,25 @@ import { createClient } from '@supabase/supabase-js';
 import { createSupabaseServer } from '@/lib/supabase';
 
 // GET - Obtener configuración del checkout
+// Lo que se devuelve si la tabla está vacía o no existe. Los datos bancarios y
+// el mail van vacíos a propósito: antes había un CBU, un alias y un CUIT
+// inventados (el checkout se los mostraba al comprador para transferir) y
+// `ana@manso.club`, un dominio que nunca fue de Manso. Vacíos, el checkout
+// esconde la transferencia (`transferenciaDisponible`) y no se avisa a nadie
+// ajeno.
+const CONFIG_POR_DEFECTO = {
+  banco_nombre: '',
+  banco_cbu: '',
+  banco_alias: '',
+  banco_titular: '',
+  banco_cuit: '',
+  whatsapp_numero: '5491130232533',
+  whatsapp_mensaje_confirmacion: '',
+  email_notificaciones: '',
+  moneda: 'ARS',
+  tiempo_entrega: '3-5 días hábiles',
+};
+
 export async function GET() {
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -49,22 +68,9 @@ export async function GET() {
       
       // Si la tabla no existe, devolver configuración por defecto
       if (error.message?.includes('relation') && error.message?.includes('does not exist')) {
-        const defaultConfig = {
-          banco_nombre: 'Banco Galicia',
-          banco_cbu: '0070053430000001234567',
-          banco_alias: 'MANSO.CLUB.TIENDA',
-          banco_titular: 'MANSO CLUB S.A.',
-          banco_cuit: '30-12345678-9',
-          whatsapp_numero: '5491130232533',
-          whatsapp_mensaje_confirmacion: '',
-          email_notificaciones: 'ana@manso.club',
-          moneda: 'ARS',
-          tiempo_entrega: '3-5 días hábiles'
-        };
-        
         return NextResponse.json({
           success: true,
-          config: defaultConfig,
+          config: CONFIG_POR_DEFECTO,
           warning: 'Usando configuración por defecto. Configura desde el dashboard admin.'
         });
       }
@@ -83,22 +89,9 @@ export async function GET() {
 
     // Si no hay datos, usar valores por defecto
     if (Object.keys(config).length === 0) {
-      const defaultConfig = {
-        banco_nombre: 'Banco Galicia',
-        banco_cbu: '0070053430000001234567',
-        banco_alias: 'MANSO.CLUB.TIENDA',
-        banco_titular: 'MANSO CLUB S.A.',
-        banco_cuit: '30-12345678-9',
-        whatsapp_numero: '5491130232533',
-        whatsapp_mensaje_confirmacion: '',
-        email_notificaciones: 'ana@manso.club',
-        moneda: 'ARS',
-        tiempo_entrega: '3-5 días hábiles'
-      };
-      
       return NextResponse.json({
         success: true,
-        config: defaultConfig,
+        config: CONFIG_POR_DEFECTO,
         warning: 'Usando configuración por defecto. Configura desde el dashboard admin.'
       });
     }

@@ -28,9 +28,9 @@ export default async function FestivalVision() {
       deco={DECO.vision}
       className="flex-1 px-4 sm:px-7 pt-6 sm:pt-10 pb-[62vw] sm:pb-[22vw] fest-entra"
     >
-      <p className="fest-rotulo mb-8">
-        <EscribeTexto texto={t.vision} />
-      </p>
+      <h1 className="fest-rotulo mb-8">
+        <EscribeTexto texto={t.vision} /><span className="sr-only"> · BLUR Festival</span>
+      </h1>
       {config.vision ? (
         <TextoResaltado
           texto={config.vision}

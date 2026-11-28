@@ -28,9 +28,9 @@ export default async function FestivalTickets() {
   return (
     <SeccionMarca tema="crema" deco={DECO.tickets} className="flex-1 px-4 sm:px-7 pt-6 sm:pt-10 pb-[34vw] sm:pb-24 fest-entra">
       <div className="w-full max-w-[980px] mx-auto">
-        <p className="fest-rotulo mb-8">
-          <EscribeTexto texto={t.tickets.titulo} />
-        </p>
+        <h1 className="fest-rotulo mb-8">
+          <EscribeTexto texto={t.tickets.titulo} /><span className="sr-only"> · BLUR Festival</span>
+        </h1>
         <TablaTickets entradas={entradas} aviso={config.aviso} medios={medios} cotizacion={cotizacion} urlTransferencia={urlTransferenciaGestion()} />
         <p className="mt-12 fest-angosta text-2xl sm:text-3xl leading-tight">
           {t.tickets.yaCompraste}{' '}

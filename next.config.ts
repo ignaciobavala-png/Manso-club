@@ -1,6 +1,22 @@
 import type { NextConfig } from 'next';
 
+// Cabeceras básicas para todo el sitio. CSP queda afuera a propósito: GTM,
+// Ads, Supabase, Mercado Pago y los embeds de YouTube/SoundCloud necesitan una
+// lista armada y probada, y una CSP mal hecha rompe el cobro sin avisar.
+// Permissions-Policy solo apaga lo que el sitio no usa (cámara, micrófono,
+// ubicación); no toca autoplay ni fullscreen, que piden los reproductores.
+const CABECERAS_SEGURIDAD = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: '/:path*', headers: CABECERAS_SEGURIDAD }];
+  },
   serverExternalPackages: ["sharp"],
   outputFileTracingIncludes: {
     "/api/mailing/**": [
@@ -26,6 +42,8 @@ const nextConfig: NextConfig = {
   // este redirect: por eso `public/blur` se mudó entero a `public/blurfestival`.
   async redirects() {
     return [
+      // `/index` respondía 200 con la home y la home se canonizaba ahí.
+      { source: "/index", destination: "/", permanent: true },
       { source: "/festival", destination: "/blurfestival", permanent: true },
       { source: "/festival/:path*", destination: "/blurfestival/:path*", permanent: true },
       { source: "/blur", destination: "/blurfestival", permanent: true },
