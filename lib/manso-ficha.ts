@@ -92,7 +92,7 @@ ${listaArtistas || 'Ver ' + SITE_URL + '/artistas'}
 - [Nuestro espacio](${SITE_URL}/nuestro-espacio): las salas del cowork.
 - [Cultural Manso](${SITE_URL}/mansocultural): ciclos, muestras y charlas.
 - [Manifiesto](${SITE_URL}/manifiesto)
-- [BLUR Festival](${SITE_URL}/blurfestival): festival de música electrónica de Manso Club en el Delta de Tigre. Ficha completa para asistentes (fecha, line up, entradas con precio, FAQ): ${SITE_URL}/blurfestival/llms.txt
+- [BLUR Festival](${SITE_URL}/blurfestival): festival de música electrónica de Manso Club en el Delta, con salida desde San Fernando. Ficha completa para asistentes (fecha, line up, entradas con precio, FAQ): ${SITE_URL}/blurfestival/llms.txt
 - [Tienda](${SITE_URL}/tienda)
 - [Presentá tu proyecto](${SITE_URL}/presenta-tu-proyecto)
 - [Trabajá con nosotros](${SITE_URL}/trabaja-con-nosotros)

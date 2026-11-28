@@ -14,11 +14,11 @@ import type { Idioma } from '@/lib/festival-idioma';
 const es = {
   titulo: 'Voluntarios',
   metaTitulo: 'Voluntarios · BLUR Festival 2026',
-  metaDescripcion: 'Sumate al equipo de BLUR Festival: técnica y producción, hospitality, barra y gastronomía. Sábado 12/12, Delta, Tigre.',
+  metaDescripcion: 'Sumate al equipo de BLUR Festival: técnica y producción, hospitality, barra y gastronomía. Sábado 12/12, Delta, San Fernando.',
 
   hero: {
     titulo: '¿Querés ser parte de BLUR?',
-    bajada: 'BLUR Festival, Innovación, Arte y Cultura en Comunidad. Sábado 12.12.26, Delta, Tigre.',
+    bajada: 'BLUR Festival, Innovación, Arte y Cultura en Comunidad. Sábado 12.12.26, Delta, San Fernando.',
     texto: 'Sumate al equipo que hace BLUR posible: vivilo desde adentro.',
     boton: 'Quiero sumarme',
   },
@@ -161,7 +161,7 @@ const es = {
     texto: 'Recibimos tu postulación. Te vamos a escribir a {email} en los próximos días. Mientras tanto, seguinos en @{instagram}.',
     compartir: 'Compartir con un amigo',
     copiado: 'Link copiado',
-    whatsapp: 'Mirá, BLUR Festival busca voluntarios (12/12, Delta, Tigre): {url}',
+    whatsapp: 'Mirá, BLUR Festival busca voluntarios (12/12, Delta, San Fernando): {url}',
   },
 
   cerrada: {
@@ -187,11 +187,11 @@ export type TextosVoluntarios = typeof es;
 const en: TextosVoluntarios = {
   titulo: 'Volunteers',
   metaTitulo: 'Volunteers · BLUR Festival 2026',
-  metaDescripcion: 'Join the BLUR Festival team: technical and production, hospitality, bar and food. Saturday 12/12, Delta, Tigre.',
+  metaDescripcion: 'Join the BLUR Festival team: technical and production, hospitality, bar and food. Saturday 12/12, Delta, San Fernando.',
 
   hero: {
     titulo: 'Want to be part of BLUR?',
-    bajada: 'BLUR Festival, Innovation, Art and Culture in Community. Saturday 12.12.26, Delta, Tigre.',
+    bajada: 'BLUR Festival, Innovation, Art and Culture in Community. Saturday 12.12.26, Delta, San Fernando.',
     texto: 'Join the team that makes BLUR happen: live it from the inside.',
     boton: 'I want to join',
   },
@@ -332,7 +332,7 @@ const en: TextosVoluntarios = {
     texto: 'We received your application. We will write to {email} in the coming days. In the meantime, follow us at @{instagram}.',
     compartir: 'Share with a friend',
     copiado: 'Link copied',
-    whatsapp: 'Look, BLUR Festival is looking for volunteers (12/12, Delta, Tigre): {url}',
+    whatsapp: 'Look, BLUR Festival is looking for volunteers (12/12, Delta, San Fernando): {url}',
   },
 
   cerrada: {
