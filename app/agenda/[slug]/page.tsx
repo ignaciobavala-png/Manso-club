@@ -171,6 +171,8 @@ export default async function TallerPage({ params }: Props) {
         addressLocality: LUGAR.ciudad,
         addressCountry: LUGAR.pais,
       },
+      geo: { '@type': 'GeoCoordinates', latitude: LUGAR.latitud, longitude: LUGAR.longitud },
+      hasMap: LUGAR.maps,
     },
     organizer: { '@id': ORG_ID },
     offers: {

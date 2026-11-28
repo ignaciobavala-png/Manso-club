@@ -175,7 +175,7 @@ export function eventoFestival(config: FestivalConfig, artistas: { nombre: strin
     organizer: { '@id': ORG_ID },
     // Fichas del mismo evento en otros sitios: le dicen a Google que el BLUR de
     // RA y el de acá son uno (y no la banda). URL canónica de RA, sin `es.`.
-    sameAs: ['https://ra.co/events/2576673'],
+    sameAs: ['https://ra.co/events/2576673', 'https://www.instagram.com/blur.festival/'],
     ...(artistas.length > 0 && { performer: artistas.map(a => ({ '@type': 'PerformingGroup', name: a.nombre })) }),
     offers: {
       '@type': 'AggregateOffer',

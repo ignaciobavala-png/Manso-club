@@ -55,6 +55,12 @@ export const LUGAR = {
   pais: 'AR',
   instagram: 'https://www.instagram.com/manso___club/',
   whatsapp: `+${WHATSAPP_NUMBER}`,
+  // Ficha de Google Maps de "Manso Club" (la del link del pie,
+  // maps.app.goo.gl/jbZ9rbGSr19T4AYG7). Las coordenadas son las del pin de esa
+  // ficha, no estimadas; el `cid` es su id estable, el link corto puede vencer.
+  maps: 'https://www.google.com/maps?cid=12294353907404387283',
+  latitud: -34.57193,
+  longitud: -58.44491,
 };
 
 export const ORG_ID = `${SITE_URL}/#organization`;

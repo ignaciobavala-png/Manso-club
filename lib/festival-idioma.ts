@@ -84,6 +84,7 @@ const es = {
     horario: 'Horario',
     pronto: 'La locación se anuncia pronto.',
     alt: 'Locación del festival',
+    comoLlegar: 'Cómo llegar',
   },
   spots: { titulo: 'Spots', pronto: 'Los spots se anuncian pronto.' },
   lineup: {
@@ -373,6 +374,7 @@ const en: Textos = {
     horario: 'Time',
     pronto: 'The location will be announced soon.',
     alt: 'Festival location',
+    comoLlegar: 'Getting there',
   },
   spots: { titulo: 'Spots', pronto: 'The spots will be announced soon.' },
   lineup: {

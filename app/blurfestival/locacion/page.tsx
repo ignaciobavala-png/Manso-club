@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { fechaCorta, leerConfig } from '@/lib/festival';
+import { fechaCorta, leerConfig, leerFaq } from '@/lib/festival';
 import { GaleriaLocacion } from '@/components/festival/GaleriaLocacion';
 import { EscribeTexto } from '@/components/festival/Escribe';
 import { DECO, SeccionMarca } from '@/components/festival/SeccionMarca';
@@ -15,13 +15,24 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
+ * Las preguntas de Info & FAQ que hablan de cómo llegar (lancha, auto). La
+ * página prometía "cómo llegar" en su descripción y no lo decía: Google la
+ * veía casi vacía. Se toman de la FAQ del panel para no duplicar el copy ni
+ * escribirlo en el código; si Ana cambia la respuesta, cambia acá también.
+ * El patrón cubre las dos versiones de la FAQ (castellano e inglés).
+ */
+// Ojo con "llegar" suelto: "No me llegó el mail" también lo tiene.
+const SOBRE_LLEGAR = /c[oó]mo lleg|lancha|en auto|estacionamiento|get there|boat|ferry|by car|parking/i;
+
+/**
  * Como la página "Location" de Basilar, pero sin el texto grande: los datos
  * duros en una barra y abajo la galería de fotos en mosaico. El texto del panel
  * (`config.locacion`) se sacó a pedido del equipo porque repetía la barra.
  */
 export default async function FestivalLocacion() {
-  const [config, { t }] = await Promise.all([leerConfig(), leerTextos()]);
+  const [config, { t }, faq] = await Promise.all([leerConfig(), leerTextos(), leerFaq()]);
   if (!config) notFound();
+  const comoLlegar = faq.filter(p => SOBRE_LLEGAR.test(p.titulo));
 
   const fecha = fechaCorta(config.fecha);
   const datos = [
@@ -51,6 +62,20 @@ export default async function FestivalLocacion() {
         </dl>
       ) : (
         <p className="fest-mono text-sm opacity-60">{t.locacion.pronto}</p>
+      )}
+
+      {comoLlegar.length > 0 && (
+        <section className="mt-12 sm:mt-16 max-w-4xl">
+          <h2 className="fest-rotulo mb-6">{t.locacion.comoLlegar}</h2>
+          <div className="grid sm:grid-cols-2 gap-x-14 gap-y-8">
+            {comoLlegar.map(p => (
+              <article key={p.id}>
+                <h3 className="fest-angosta text-2xl leading-none mb-2">{p.titulo}</h3>
+                <p className="text-[15px] leading-[1.55] opacity-80 whitespace-pre-line">{p.texto}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
 
       {config.locacion_fotos.length > 0 && (

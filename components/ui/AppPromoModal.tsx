@@ -21,6 +21,13 @@ const ROTA_MS = 3000;
 const STORAGE_KEY = 'manso_app_promo_cerrado';
 const REAPARECE_MS = 7 * 24 * 60 * 60 * 1000;
 
+/**
+ * Solo en celular: el popup dice "Manso en tu celular" y en escritorio tapaba
+ * el hero de la home a los 4 s (la auditoría SEO lo marcó como interstitial
+ * que oculta el contenido). Mismo corte que `md` de Tailwind.
+ */
+const SOLO_CELULAR = '(max-width: 767px)';
+
 function fueCerradoRecientemente() {
   try {
     const guardado = window.localStorage.getItem(STORAGE_KEY);
@@ -38,6 +45,7 @@ export function AppPromoModal() {
 
   useEffect(() => {
     if (fueCerradoRecientemente()) return;
+    if (!window.matchMedia(SOLO_CELULAR).matches) return;
     const timer = setTimeout(() => setAbierto(true), DEMORA_MS);
     return () => clearTimeout(timer);
   }, []);
