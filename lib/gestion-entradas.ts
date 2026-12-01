@@ -207,6 +207,8 @@ export const EVENTOS_FESTIVAL_GESTION: string[] = (
   ]
 );
 
+export type MonedaVenta = 'ARS' | 'USD' | 'EUR';
+
 /** Una entrada de Gestión tal como la devuelve `web_ventas_admin` (migración 044). Sin el token del QR. */
 export interface VentaGestion {
   registro_id: string;
@@ -223,7 +225,10 @@ export interface VentaGestion {
   reservada: boolean;
   rechazada: boolean;
   tipo: string | null;
+  /** En la moneda de `moneda`: una entrada pagada desde el exterior está en USD/EUR. */
   precio: number | null;
+  /** Moneda del precio (migración 059 de Gestión). */
+  moneda: MonedaVenta;
   tiene_comprobante: boolean;
   registered_at: string;
   paid_at: string | null;
@@ -238,5 +243,9 @@ export interface VentaGestion {
 export async function ventasAdminGestion(): Promise<VentaGestion[]> {
   const { data, error } = await gestion().rpc('web_ventas_admin', { p_event_ids: EVENTOS_FESTIVAL_GESTION });
   if (error) throw fallo('web_ventas_admin', error);
-  return ((data as VentaGestion[] | null) ?? []).map(v => ({ ...v, precio: v.precio === null ? null : Number(v.precio) }));
+  return ((data as VentaGestion[] | null) ?? []).map(v => ({
+    ...v,
+    precio: v.precio === null ? null : Number(v.precio),
+    moneda: v.moneda === 'USD' || v.moneda === 'EUR' ? v.moneda : 'ARS',
+  }));
 }

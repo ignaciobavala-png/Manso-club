@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { formatArs } from '@/lib/precios';
-import type { VentaGestion } from '@/lib/gestion-entradas';
+import type { MonedaVenta, VentaGestion } from '@/lib/gestion-entradas';
 import { AYUDA } from './festivalComun';
 
 type Estado = 'Vendida' | 'Reservada' | 'Rechazada' | 'Sin pagar';
@@ -26,6 +26,26 @@ const ORIGENES: [Origen, string][] = [
 ];
 
 /** El mail del QR salió: por Gestión (manuales) o por la web (las compras online). */
+/** "$ 40.000", "US$ 25", "€ 23,50": cada entrada en su moneda. */
+const formatPlata = (monto: number, moneda: MonedaVenta) =>
+  moneda === 'ARS'
+    ? formatArs(monto)
+    : `${moneda === 'USD' ? 'US$' : '€'} ${monto.toLocaleString('es-AR', { maximumFractionDigits: 2 })}`;
+
+/** El monto vendido separado por moneda: pesos y dólares no se suman. */
+const sumarPorMoneda = (ventas: VentaGestion[]) => {
+  const montos: Partial<Record<MonedaVenta, number>> = {};
+  for (const v of ventas) montos[v.moneda] = (montos[v.moneda] ?? 0) + (v.precio ?? 0);
+  return montos;
+};
+
+const ORDEN_MONEDAS: MonedaVenta[] = ['ARS', 'USD', 'EUR'];
+
+const formatMontos = (montos: Partial<Record<MonedaVenta, number>>) => {
+  const partes = ORDEN_MONEDAS.filter(m => montos[m] !== undefined).map(m => formatPlata(montos[m]!, m));
+  return partes.length > 0 ? partes.join(' + ') : formatArs(0);
+};
+
 const mailEnviado = (v: VentaGestion) => !!v.qr_mail_enviado_at || !!v.mail_web;
 
 const fecha = (iso: string) => new Date(iso).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
@@ -93,7 +113,7 @@ export function FestivalVentasGestion() {
           vendidas: vendidas.length,
           verificadas: verificadas.length,
           sinMail: sinMail.length,
-          monto: vendidas.reduce((suma, v) => suma + (v.precio ?? 0), 0),
+          montos: sumarPorMoneda(vendidas),
         };
       }),
     [ventas]
@@ -122,7 +142,7 @@ export function FestivalVentasGestion() {
             <p className="text-[15px] text-manso-cream">
               <span className="font-mono tabular-nums">{t.vendidas}</span> vendidas ·{' '}
               <span className="font-mono tabular-nums">{t.verificadas}</span> verificadas ·{' '}
-              <span className="font-mono tabular-nums">{formatArs(t.monto)}</span>
+              <span className="font-mono tabular-nums">{formatMontos(t.montos)}</span>
             </p>
             <p className={`text-[13px] ${t.sinMail > 0 ? 'text-manso-terra' : 'text-manso-cream/62'}`}>
               {t.sinMail > 0 ? `${t.sinMail} vendidas sin mail del QR` : 'Todas las vendidas tienen el mail del QR enviado'}
@@ -188,7 +208,7 @@ export function FestivalVentasGestion() {
                     {reenviando === v.registro_id ? 'Enviando…' : 'Reenviar mail'}
                   </button>
                 )}
-                <span className="text-[15px] font-mono text-manso-cream tabular-nums">{v.precio === null ? '—' : formatArs(v.precio)}</span>
+                <span className="text-[15px] font-mono text-manso-cream tabular-nums">{v.precio === null ? '—' : formatPlata(v.precio, v.moneda)}</span>
               </li>
             );
           })}
