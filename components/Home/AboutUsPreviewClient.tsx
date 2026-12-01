@@ -32,24 +32,6 @@ export const AboutUsPreviewClient = ({
       }}
     >
       <div className="relative z-10 mx-auto">
-        {/* Título con línea umbral */}
-        <div className="relative mb-5 sm:mb-10 h-16 sm:h-24 md:h-28">
-          <motion.div
-            initial={{ y: 80, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-0 right-0 top-1/2 flex justify-center"
-          >
-            <h2
-              className="px-3 sm:px-8 text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter italic bg-manso-black text-white leading-none"
-              style={{ transform: 'translateY(-50%)' }}
-            >
-              SOBRE MANSO
-            </h2>
-          </motion.div>
-        </div>
-
         {/* Layout: texto izquierda + imagen derecha */}
         <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-center">
           {/* Texto + botones */}
