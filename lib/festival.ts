@@ -3,6 +3,7 @@ import { createSupabaseServer } from '@/lib/supabase';
 import {
   CONFIG_FESTIVAL_VACIA,
   FestivalArtista,
+  FestivalCharla,
   FestivalConfig,
   FestivalEntrada,
   FestivalEscenario,
@@ -95,6 +96,14 @@ export const leerSpots = cache(async (): Promise<FestivalSpot[]> => {
   const { data } = await supabase.from('festival_spots').select('*').eq('activo', true).order('orden');
   const idioma = await leerIdioma();
   return ((data as FestivalSpot[] | null) ?? []).map(s => enIdioma(s, idioma, ['titulo', 'descripcion']));
+});
+
+/** Charlas visibles del panel, en orden. */
+export const leerCharlas = cache(async (): Promise<FestivalCharla[]> => {
+  const supabase = await createSupabaseServer();
+  const { data } = await supabase.from('festival_charlas').select('*').eq('activo', true).order('orden');
+  const idioma = await leerIdioma();
+  return ((data as FestivalCharla[] | null) ?? []).map(c => enIdioma(c, idioma, ['titulo', 'bajada', 'texto']));
 });
 
 /** `2026-12-11` → `11.12.2026`, sin pasar por Date para no correr el día por zona horaria. */

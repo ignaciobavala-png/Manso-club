@@ -89,6 +89,7 @@ export function nombrePantalla(path: string): string {
     '/blurfestival/locacion': 'Locación',
     '/blurfestival/spots': 'Spots',
     '/blurfestival/line-up': 'Line up',
+    '/blurfestival/charlas': 'Charlas',
     '/blurfestival/tickets': 'Tickets',
     '/blurfestival/info': 'Info & FAQ',
     '/blurfestival/voluntarios': 'Voluntarios',

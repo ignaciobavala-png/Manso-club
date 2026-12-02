@@ -29,6 +29,7 @@ import { FestivalGrupo } from './FestivalGrupo';
 import { FestivalVentasAdmin } from './FestivalVentasAdmin';
 import { FestivalEntradasGestion } from './FestivalEntradasGestion';
 import { FestivalSpotsAdmin } from './FestivalSpotsAdmin';
+import { FestivalCharlasAdmin } from './FestivalCharlasAdmin';
 import { FestivalLanchasAdmin } from './FestivalLanchasAdmin';
 import { FestivalConteoAdmin } from './FestivalConteoAdmin';
 import { FestivalVoluntariosAdmin } from './FestivalVoluntariosAdmin';
@@ -803,8 +804,10 @@ export function FestivalAdmin() {
 
       </FestivalGrupo>
 
-      <FestivalGrupo titulo="Line-up y lugares" descripcion="Artistas, lanchas y spots">
+      <FestivalGrupo titulo="Line-up y lugares" descripcion="Artistas, charlas, lanchas y spots">
       <FestivalSpotsAdmin />
+
+      <FestivalCharlasAdmin />
 
       <FestivalLanchasAdmin />
 

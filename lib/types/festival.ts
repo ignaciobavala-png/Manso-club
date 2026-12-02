@@ -19,6 +19,8 @@ export interface FestivalConfig {
   /** `YYYY-MM-DD`, sin hora: el horario va aparte como texto libre. */
   fecha: string | null;
   horario: string | null;
+  /** Horario del panel de charlas ("15 a 18 hs"), aparte del del festival. */
+  charlas_horario: string | null;
   lugar: string | null;
   direccion: string | null;
   flyer_url: string | null;
@@ -139,6 +141,27 @@ export interface FestivalSpot {
   activo: boolean;
 }
 
+/**
+ * Una charla del panel (/blurfestival/charlas): quien expone, el título de la
+ * charla (en minúsculas, como lo escribió la diseñadora), una bajada opcional
+ * y el texto. `foto_url` es el retrato del círculo; `placa_url`, la placa
+ * entera de Instagram que se abre en grande.
+ */
+export interface FestivalCharla {
+  id: string;
+  nombre: string;
+  titulo: string;
+  bajada: string | null;
+  texto: string;
+  titulo_en: string | null;
+  bajada_en: string | null;
+  texto_en: string | null;
+  foto_url: string | null;
+  placa_url: string | null;
+  orden: number;
+  activo: boolean;
+}
+
 /** Un viaje en lancha: hora de salida y de regreso ("HH:MM", 24 h; vacío = a confirmar). */
 export interface FestivalLancha {
   id: string;
@@ -198,6 +221,7 @@ export const CONFIG_FESTIVAL_VACIA: FestivalConfig = {
   vision_en: null,
   fecha: null,
   horario: null,
+  charlas_horario: null,
   lugar: null,
   direccion: null,
   flyer_url: null,

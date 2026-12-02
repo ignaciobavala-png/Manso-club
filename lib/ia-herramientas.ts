@@ -26,7 +26,7 @@ const TABLAS_LEGIBLES = [
   'productos', 'pedidos', 'ordenes', 'tickets', 'cotizaciones',
   'festival_plan_tareas', 'festival_plan_hitos',
   'festival_config', 'festival_artistas', 'festival_escenarios', 'festival_entradas', 'festival_ordenes',
-  'festival_tickets', 'festival_spots', 'festival_faq', 'festival_lanchas', 'festival_voluntarios',
+  'festival_tickets', 'festival_spots', 'festival_charlas', 'festival_faq', 'festival_lanchas', 'festival_voluntarios',
   'foro_threads', 'foro_replies', 'foro_categorias', 'foro_reportes',
   'mailing_campanias', 'mailing_envios', 'mailing_exclusiones', 'newsletter_suscriptores',
   'streaming_contenido', 'streaming_categorias', 'multimedia_videos', 'gallery_images', 'hero_config',

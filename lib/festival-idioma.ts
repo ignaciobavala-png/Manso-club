@@ -43,6 +43,7 @@ const es = {
     '/blurfestival/locacion': 'Locación',
     '/blurfestival/spots': 'Spots',
     '/blurfestival/line-up': 'Line up',
+    '/blurfestival/charlas': 'Charlas',
     '/blurfestival/tickets': 'Tickets',
     '/blurfestival/info': 'Info & FAQ',
     '/blurfestival/voluntarios': 'Voluntarios',
@@ -87,6 +88,11 @@ const es = {
     comoLlegar: 'Cómo llegar',
   },
   spots: { titulo: 'Spots', pronto: 'Los spots se anuncian pronto.' },
+  charlas: {
+    titulo: 'Panel de charlas',
+    pronto: 'Las charlas se anuncian pronto.',
+    ampliar: (nombre: string) => `Ver la placa de ${nombre}`,
+  },
   lineup: {
     titulo: 'Line up',
     pronto: 'El line-up se anuncia pronto.',
@@ -338,6 +344,7 @@ const en: Textos = {
     '/blurfestival/locacion': 'Location',
     '/blurfestival/spots': 'Spots',
     '/blurfestival/line-up': 'Line up',
+    '/blurfestival/charlas': 'Talks',
     '/blurfestival/tickets': 'Tickets',
     '/blurfestival/info': 'Info & FAQ',
     '/blurfestival/voluntarios': 'Volunteers',
@@ -382,6 +389,11 @@ const en: Textos = {
     comoLlegar: 'Getting there',
   },
   spots: { titulo: 'Spots', pronto: 'The spots will be announced soon.' },
+  charlas: {
+    titulo: 'Talks panel',
+    pronto: 'The talks will be announced soon.',
+    ampliar: (nombre: string) => `See ${nombre}’s poster`,
+  },
   lineup: {
     titulo: 'Line up',
     pronto: 'The line-up will be announced soon.',
