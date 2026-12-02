@@ -28,7 +28,7 @@ const MONO = 'font-[family-name:var(--font-fest-menu)]';
  * diseñadora (zip "PANEL DE CHARLA") pero ordenados para que impacte de
  * entrada: arriba la fecha y el horario en mono y PANEL DE CHARLAS gigante
  * sobre la mancha naranja; debajo, los cuatro expositores en columnas
- * (círculo, nombre en mono, título en Helvetica bold y su texto). En una
+ * (foto vertical 4:5, nombre en mono, título en Helvetica bold y su texto). En una
  * pantalla de escritorio entra todo sin scrollear; en el celular cada charla
  * es una fila, como en la placa.
  *
@@ -66,13 +66,13 @@ export default async function FestivalCharlas() {
                 key={c.nombre}
                 className="grid grid-cols-[clamp(76px,24vw,112px)_1fr] gap-x-4 items-start sm:block"
               >
-                <div className="aspect-square w-full sm:w-[min(100%,26vh,230px)] rounded-full overflow-hidden bg-[var(--fest-texto)]/10">
+                <div className="aspect-[4/5] w-full sm:w-[min(100%,25vh,260px)] overflow-hidden bg-[var(--fest-texto)]/10">
                   <Image
                     src={c.retrato}
                     alt={c.nombre}
-                    width={460}
-                    height={460}
-                    sizes="(min-width: 640px) 230px, 112px"
+                    width={720}
+                    height={900}
+                    sizes="(min-width: 640px) 260px, 112px"
                     className="w-full h-full object-cover"
                   />
                 </div>

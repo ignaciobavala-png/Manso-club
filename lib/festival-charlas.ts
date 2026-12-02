@@ -11,7 +11,7 @@
  * producción con estos mismos datos, pero main no la lee.
  *
  * Las imágenes están en Storage (flyers/festival/charlas), no en `public/`:
- * `retrato` es un recorte cuadrado de la placa para el círculo (la diseñadora
+ * `retrato` es un recorte vertical 4:5 de la placa (`*-vertical.webp`; la diseñadora
  * mandó las piezas con el texto encima, no las fotos sueltas). Las placas
  * enteras también están ahí (`*-placa.webp`) pero la página no las usa: las
  * fotos no se clickean.
@@ -37,26 +37,26 @@ export const CHARLAS: Charla[] = [
     titulo: 'del panóptico al hacktivismo',
     bajada: '¿cómo hackear el sistema que nos observa?',
     texto: 'Emilse es periodista de investigación especializada en tecnología, ciberseguridad e IA, divulgadora y docente.',
-    retrato: `${STORAGE}/emilse-garzon-retrato.webp`,
+    retrato: `${STORAGE}/emilse-garzon-vertical.webp`,
   },
   {
     nombre: 'Mateo Tiscornia',
     titulo: 'volver a nosotros en tiempos de redes sociales',
     texto: 'Una charla experiencial para mirar de frente qué buscamos en las redes y qué nos perdemos mientras tanto.',
-    retrato: `${STORAGE}/mateo-tiscornia-retrato.webp`,
+    retrato: `${STORAGE}/mateo-tiscornia-vertical.webp`,
   },
   {
     nombre: 'Majo Gómez',
     titulo: '¿estamos cultivando espacio para crear?',
     texto:
       'El cuerpo como puerta de entrada, la pausa frente al hacer, y por qué a veces, para crear algo nuevo, primero hay que hacer espacio. Majo es profesora de yoga e instructora de meditación.',
-    retrato: `${STORAGE}/majo-gomez-retrato.webp`,
+    retrato: `${STORAGE}/majo-gomez-vertical.webp`,
   },
   {
     nombre: 'Matt Cianfo',
     titulo: 'la gestión cultural como práctica comunicacional',
     texto:
       'Cómo comunicar deja de ser lo que pasa después y se vuelve parte del ADN de un proyecto. Matt es gestor cultural y coordinador artístico de Artlab y MUTEK Argentina.',
-    retrato: `${STORAGE}/matt-cianfo-retrato.webp`,
+    retrato: `${STORAGE}/matt-cianfo-vertical.webp`,
   },
 ];

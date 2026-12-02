@@ -180,8 +180,8 @@ página por sección. Todas leen por `lib/festival.ts` (cacheado por request).
 - `/charlas` — el panel de charlas (expositores, 12.12 de 15 a 18 hs), con los
   elementos de la placa de portada de la diseñadora (zip "PANEL DE CHARLA"):
   arriba fecha y horario en Space Mono y PANEL DE CHARLAS gigante sobre una
-  mancha naranja; debajo los cuatro en columnas (retrato en círculo, nombre en
-  mono, título en Helvetica bold **en minúsculas, como vino**, y su texto).
+  mancha naranja; debajo los cuatro en columnas (foto vertical 4:5, no en
+  círculo como la placa; nombre en mono, título en Helvetica bold **en minúsculas, como vino**, y su texto).
   Pensada para verse entera sin scrollear en escritorio (Ignacio, 02/12); en
   el celular cada charla es una fila. Las fotos **no se clickean** (no
   abren visor). **Es la excepción a "todo sale del panel"**: los
