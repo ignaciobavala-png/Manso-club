@@ -183,8 +183,8 @@ página por sección. Todas leen por `lib/festival.ts` (cacheado por request).
   mancha naranja; debajo los cuatro en columnas (retrato en círculo, nombre en
   mono, título en Helvetica bold **en minúsculas, como vino**, y su texto).
   Pensada para verse entera sin scrollear en escritorio (Ignacio, 02/12); en
-  el celular cada charla es una fila. El círculo abre la placa
-  entera (`VisorFotos`). **Es la excepción a "todo sale del panel"**: los
+  el celular cada charla es una fila. Las fotos **no se clickean** (no
+  abren visor). **Es la excepción a "todo sale del panel"**: los
   datos están fijos en `lib/festival-charlas.ts` (pedido de Ignacio, 02/12) y
   las imágenes en Storage (`flyers/festival/charlas`). La versión editable
   (tabla `festival_charlas` + `FestivalCharlasAdmin`) espera en la rama

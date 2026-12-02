@@ -91,7 +91,6 @@ const es = {
   charlas: {
     titulo: 'Panel de charlas',
     pronto: 'Las charlas se anuncian pronto.',
-    ampliar: (nombre: string) => `Ver la placa de ${nombre}`,
   },
   lineup: {
     titulo: 'Line up',
@@ -392,7 +391,6 @@ const en: Textos = {
   charlas: {
     titulo: 'Talks panel',
     pronto: 'The talks will be announced soon.',
-    ampliar: (nombre: string) => `See ${nombre}’s poster`,
   },
   lineup: {
     titulo: 'Line up',

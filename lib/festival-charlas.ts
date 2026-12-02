@@ -12,8 +12,9 @@
  *
  * Las imágenes están en Storage (flyers/festival/charlas), no en `public/`:
  * `retrato` es un recorte cuadrado de la placa para el círculo (la diseñadora
- * mandó las piezas con el texto encima, no las fotos sueltas) y `placa` es la
- * placa entera de Instagram, que se abre en grande al tocar el círculo.
+ * mandó las piezas con el texto encima, no las fotos sueltas). Las placas
+ * enteras también están ahí (`*-placa.webp`) pero la página no las usa: las
+ * fotos no se clickean.
  */
 
 const STORAGE = 'https://aspnovivoxrkpshltvfi.supabase.co/storage/v1/object/public/flyers/festival/charlas';
@@ -25,7 +26,6 @@ export interface Charla {
   bajada?: string;
   texto: string;
   retrato: string;
-  placa: string;
 }
 
 /** Horario del panel; la fecha es la del festival (`festival_config.fecha`). */
@@ -38,14 +38,12 @@ export const CHARLAS: Charla[] = [
     bajada: '¿cómo hackear el sistema que nos observa?',
     texto: 'Emilse es periodista de investigación especializada en tecnología, ciberseguridad e IA, divulgadora y docente.',
     retrato: `${STORAGE}/emilse-garzon-retrato.webp`,
-    placa: `${STORAGE}/emilse-garzon-placa.webp`,
   },
   {
     nombre: 'Mateo Tiscornia',
     titulo: 'volver a nosotros en tiempos de redes sociales',
     texto: 'Una charla experiencial para mirar de frente qué buscamos en las redes y qué nos perdemos mientras tanto.',
     retrato: `${STORAGE}/mateo-tiscornia-retrato.webp`,
-    placa: `${STORAGE}/mateo-tiscornia-placa.webp`,
   },
   {
     nombre: 'Majo Gómez',
@@ -53,7 +51,6 @@ export const CHARLAS: Charla[] = [
     texto:
       'El cuerpo como puerta de entrada, la pausa frente al hacer, y por qué a veces, para crear algo nuevo, primero hay que hacer espacio. Majo es profesora de yoga e instructora de meditación.',
     retrato: `${STORAGE}/majo-gomez-retrato.webp`,
-    placa: `${STORAGE}/majo-gomez-placa.webp`,
   },
   {
     nombre: 'Matt Cianfo',
@@ -61,6 +58,5 @@ export const CHARLAS: Charla[] = [
     texto:
       'Cómo comunicar deja de ser lo que pasa después y se vuelve parte del ADN de un proyecto. Matt es gestor cultural y coordinador artístico de Artlab y MUTEK Argentina.',
     retrato: `${STORAGE}/matt-cianfo-retrato.webp`,
-    placa: `${STORAGE}/matt-cianfo-placa.webp`,
   },
 ];
