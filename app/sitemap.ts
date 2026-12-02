@@ -53,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const festivalRoutes: MetadataRoute.Sitemap = festivalPublico
     ? [
         { url: `${BASE}/blurfestival`, lastModified: festivalMod, changeFrequency: 'daily', priority: 0.9 },
-        ...['vision', 'locacion', 'spots', 'tickets', 'info'].map((r) => ({
+        ...['vision', 'locacion', 'spots', 'charlas', 'tickets', 'info'].map((r) => ({
           url: `${BASE}/blurfestival/${r}`,
           lastModified: festivalMod,
           changeFrequency: 'weekly' as const,

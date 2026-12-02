@@ -61,6 +61,11 @@ export const DECO = {
   lineup: [
     { recurso: RECURSOS.texturaBlanca, className: 'right-[-2%] top-0 w-[70%] sm:w-[36%] opacity-[0.18]' },
   ],
+  // Charlas: la placa es limpia (verde + mancha naranja, que dibuja la página);
+  // solo un trazo blanco tenue arriba, como los de las placas de cada persona.
+  charlas: [
+    { recurso: RECURSOS.texturaBlanca, className: 'right-[-6%] top-[-2%] w-[70%] sm:w-[30%] opacity-[0.14]' },
+  ],
 } satisfies Record<string, DecoItem[]>;
 
 export function SeccionMarca({

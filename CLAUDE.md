@@ -139,7 +139,7 @@ dos circuitos distintos.
 Sitio chico de un festival que nace de Manso pero con **identidad propia**:
 `ChromeManso` (en el root layout) le saca navbar, footer y flotantes. La
 estructura copia basilarfestival.com (pedido de Ana): un menú `> HOME > VISIÓN >
-LOCACIÓN > SPOTS > LINE UP > TICKETS > INFO & FAQ` en `app/blurfestival/layout.tsx` y una
+LOCACIÓN > SPOTS > LINE UP > CHARLAS > TICKETS > INFO & FAQ` en `app/blurfestival/layout.tsx` y una
 página por sección. Todas leen por `lib/festival.ts` (cacheado por request).
 
 - `/blurfestival` — el hero a pantalla completa (la foto `fixed` y **sin filtros**:
@@ -177,6 +177,17 @@ página por sección. Todas leen por `lib/festival.ts` (cacheado por request).
   marco ni filtro) y un video de YouTube embebido (`youtube_url`). Un B2B son dos filas de
   `festival_artistas` y la segunda tiene `b2b = true` ("con el de arriba").
   `festival_escenarios.artistas` (text[]) quedó obsoleta.
+- `/charlas` — el panel de charlas (expositores, 12.12 de 15 a 18 hs), armado
+  como la placa de portada de la diseñadora (zip "PANEL DE CHARLA"): fecha en
+  Space Mono, una fila por charla con retrato en círculo, nombre en mono y
+  título en Helvetica bold **en minúsculas, como vino**; al pie el horario y
+  PANEL DE CHARLAS gigante sobre una mancha naranja. El círculo abre la placa
+  entera (`VisorFotos`). **Es la excepción a "todo sale del panel"**: los
+  datos están fijos en `lib/festival-charlas.ts` (pedido de Ignacio, 02/12) y
+  las imágenes en Storage (`flyers/festival/charlas`). La versión editable
+  (tabla `festival_charlas` + `FestivalCharlasAdmin`) espera en la rama
+  `festival/charlas-panel`; la tabla **ya existe en producción** con los mismos
+  datos, pero main no la lee.
 - `/tickets` — tabla de venta (modelo Passline): `en_venta` muestra contador; el
   resto, su estado. Los packs son una fila con `entradas_por_unidad` > 1.
 - `/info` — `festival_faq` en tres columnas.

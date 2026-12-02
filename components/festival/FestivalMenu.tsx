@@ -11,6 +11,7 @@ export const SECCIONES = [
   '/blurfestival/locacion',
   '/blurfestival/spots',
   '/blurfestival/line-up',
+  '/blurfestival/charlas',
   '/blurfestival/tickets',
   '/blurfestival/info',
 ] as const;
