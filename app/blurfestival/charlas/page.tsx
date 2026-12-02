@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { fechaCorta, leerConfig } from '@/lib/festival';
-import { CHARLAS, CHARLAS_HORARIO } from '@/lib/festival-charlas';
+import { CHARLAS, CHARLAS_HORARIO, charlasEnIdioma } from '@/lib/festival-charlas';
 import { SeccionMarca, DECO } from '@/components/festival/SeccionMarca';
 import { MARCA_SEO, resumenFestival } from '@/lib/festival-seo';
 import { descripcion } from '@/lib/seo';
@@ -37,8 +37,9 @@ const MONO = 'font-[family-name:var(--font-fest-menu)]';
  * Los datos están fijos en `lib/festival-charlas.ts`.
  */
 export default async function FestivalCharlas() {
-  const [config, { t }] = await Promise.all([leerConfig(), leerTextos()]);
+  const [config, { idioma, t }] = await Promise.all([leerConfig(), leerTextos()]);
   if (!config) notFound();
+  const charlas = charlasEnIdioma(idioma);
 
   const fecha = fechaCorta(config.fecha)?.slice(0, 5); // "12.12", como en la placa
 
@@ -53,7 +54,7 @@ export default async function FestivalCharlas() {
       <div className="relative px-4 sm:px-7 pt-6 sm:pt-8 pb-14 sm:pb-12">
         <p className={`${MONO} flex gap-x-6 text-[clamp(14px,1.3vw,20px)] tracking-[0.04em]`}>
           {fecha && <span>{fecha}</span>}
-          <span className="opacity-70">{CHARLAS_HORARIO}</span>
+          <span className="opacity-70">{CHARLAS_HORARIO[idioma]}</span>
         </p>
         <h1 className="mt-2 font-sans font-medium uppercase text-[clamp(3.4rem,min(9.5vw,16vh),10rem)] leading-[0.86] tracking-[-0.055em]">
           {t.charlas.titulo}
@@ -61,7 +62,7 @@ export default async function FestivalCharlas() {
         </h1>
 
         <ul className="mt-10 sm:mt-[clamp(32px,6vh,64px)] grid gap-y-9 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-[clamp(20px,2.4vw,44px)]">
-            {CHARLAS.map(c => (
+            {charlas.map(c => (
               <li
                 key={c.nombre}
                 className="grid grid-cols-[clamp(76px,24vw,112px)_1fr] gap-x-4 items-start sm:block"

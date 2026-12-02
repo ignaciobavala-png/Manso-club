@@ -46,7 +46,7 @@ export async function fichaFestival(config: FestivalConfig): Promise<string> {
     const texto = descripcion([c.bajada, c.texto].filter(Boolean).join(' '), 220);
     return `- ${c.nombre}: "${c.titulo}".${texto ? ` ${texto}` : ''}`;
   });
-  const cuandoCharlas = [fechaCorta(config.fecha), CHARLAS_HORARIO].filter(Boolean).join(', ');
+  const cuandoCharlas = [fechaCorta(config.fecha), CHARLAS_HORARIO.es].filter(Boolean).join(', ');
 
   const preguntas = faq.map((p) => `### ${p.titulo.trim()}\n\n${p.texto.trim()}`);
   const lugares = spots.map((s) => `- ${s.titulo.trim()}${descripcion(s.descripcion, 160) ? `: ${descripcion(s.descripcion, 160)}` : ''}`);

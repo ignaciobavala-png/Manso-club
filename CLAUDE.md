@@ -185,7 +185,8 @@ página por sección. Todas leen por `lib/festival.ts` (cacheado por request).
   Pensada para verse entera sin scrollear en escritorio (Ignacio, 02/12); en
   el celular cada charla es una fila. Las fotos **no se clickean** (no
   abren visor). **Es la excepción a "todo sale del panel"**: los
-  datos están fijos en `lib/festival-charlas.ts` (pedido de Ignacio, 02/12) y
+  datos están fijos en `lib/festival-charlas.ts` (pedido de Ignacio, 02/12),
+  con la traducción al inglés de cada charla en `en` (`charlasEnIdioma`), y
   las imágenes en Storage (`flyers/festival/charlas`). La versión editable
   (tabla `festival_charlas` + `FestivalCharlasAdmin`) espera en la rama
   `festival/charlas-panel`; la tabla **ya existe en producción** con los mismos
