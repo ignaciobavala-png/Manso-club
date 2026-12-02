@@ -3,7 +3,7 @@ import { ORDEN_REDES, REDES, type EstadoPago, type RedCripto } from '@/lib/cript
 import { leerTransferencias, normalizarHash, puntoDePartida, redesActivas, walletDe } from '@/lib/cripto-escaner';
 import { EMAIL_FROM, getResend } from '@/lib/resend';
 import { getMPPaymentClient, getMPPreferenceClient } from '@/lib/mercadopago';
-import { confirmarEnGestion, liberarEnGestion, urlTransferenciaGestion } from '@/lib/gestion-entradas';
+import { confirmarEnGestion, exteriorEnGestion, liberarEnGestion, urlTransferenciaGestion } from '@/lib/gestion-entradas';
 import QRCode from 'qrcode';
 import { MARCA_MAIL, filaLogoMail, filaTexturaMail } from '@/lib/festival-mail-marca';
 import { enviarPurchaseMeta } from '@/lib/meta-capi';
@@ -547,6 +547,9 @@ export async function mediosDePago(config: FestivalConfig): Promise<MedioPago[]>
   if (config.pago_mercadopago && process.env.MP_ACCESS_TOKEN) medios.push('mercadopago');
   if (config.pago_transferencia && urlTransferenciaGestion()) {
     medios.push('transferencia');
+  }
+  if (config.pago_exterior && urlTransferenciaGestion() && (await exteriorEnGestion())) {
+    medios.push('exterior');
   }
   if (config.pago_cripto && redesActivas().length > 0) medios.push('cripto');
   return medios;

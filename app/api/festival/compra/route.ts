@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
   const config = await leerConfig();
   const medios = config ? await mediosDePago(config) : [];
   // La transferencia se paga en Gestión: ahí viven la cuenta, el comprobante y el QR.
-  if (body.metodo === 'transferencia') {
+  if (body.metodo === 'transferencia' || body.metodo === 'exterior') {
     return NextResponse.json({ error: 'La transferencia se paga en Manso Gestión.' }, { status: 400 });
   }
   if (!medios.includes(body.metodo)) {

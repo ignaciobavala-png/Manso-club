@@ -22,6 +22,7 @@ export function TablaTickets({
   medios,
   cotizacion = null,
   urlTransferencia = null,
+  urlExterior = null,
 }: {
   entradas: FestivalEntrada[];
   aviso: string | null;
@@ -30,6 +31,8 @@ export function TablaTickets({
   cotizacion?: number | null;
   /** Adónde va quien elige transferencia: la página de compra de Gestión. */
   urlTransferencia?: string | null;
+  /** Adónde va quien paga desde el exterior: la misma página de Gestión con la opción Exterior elegida. */
+  urlExterior?: string | null;
 }) {
   const t = useTextos();
   const [cantidades, setCantidades] = useState<Record<string, number>>({});
@@ -103,6 +106,10 @@ export function TablaTickets({
     ev.preventDefault();
     if (metodo === 'transferencia' && urlTransferencia) {
       window.location.href = urlTransferencia;
+      return;
+    }
+    if (metodo === 'exterior' && urlExterior) {
+      window.location.href = urlExterior;
       return;
     }
     const seleccion = Object.entries(cantidades)
@@ -267,7 +274,7 @@ export function TablaTickets({
               {t.tickets.equivale((total / cotizacion).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }))}
             </p>
           )}
-          {metodo !== 'transferencia' && (
+          {metodo !== 'transferencia' && metodo !== 'exterior' && (
             <>
           <input
             required

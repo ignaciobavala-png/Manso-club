@@ -57,6 +57,12 @@ export const urlTransferenciaGestion = (): string | null => {
 export const ventaEnGestion = () =>
   Boolean(process.env.GESTION_SUPABASE_URL && process.env.GESTION_SERVICE_ROLE_KEY && eventoGestion());
 
+/** Adónde va quien paga desde el exterior: la misma página, con la opción Exterior ya elegida. */
+export const urlExteriorGestion = (): string | null => {
+  const url = urlTransferenciaGestion();
+  return url ? `${url}?pago=exterior` : null;
+};
+
 let cliente: SupabaseClient | null = null;
 
 /** Service role de Gestión: solo en el servidor. */
@@ -81,6 +87,25 @@ export class ErrorGestion extends Error {
 
 const fallo = (funcion: string, error: { message: string }) =>
   new ErrorGestion(error.message.split(':')[0].trim(), `${funcion}: ${error.message}`);
+
+/**
+ * Si el evento de Gestión tiene prendido "Pago desde el exterior" (migración
+ * 058 de Gestión). Prenderlo allá exige cuenta y precio, así que con esto
+ * alcanza. Cualquier falla = no se ofrece: es un medio más, no traba la venta.
+ */
+export async function exteriorEnGestion(): Promise<boolean> {
+  if (!ventaEnGestion()) return false;
+  try {
+    const { data, error } = await gestion()
+      .from('events')
+      .select('exterior_habilitado')
+      .eq('id', eventoGestion()!)
+      .maybeSingle();
+    return !error && data?.exterior_habilitado === true;
+  } catch {
+    return false;
+  }
+}
 
 export async function tiposGestion(): Promise<TipoGestion[]> {
   const { data, error } = await gestion().rpc('web_tipos_entrada', { p_event_id: eventoGestion() });

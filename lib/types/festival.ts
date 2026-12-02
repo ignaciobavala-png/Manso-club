@@ -55,9 +55,16 @@ export interface FestivalConfig {
   pago_transferencia: boolean;
   /** Apagada hasta que estén las wallets (`FESTIVAL_WALLET_*`). */
   pago_cripto: boolean;
+  /**
+   * Pago desde el exterior (USD por ACH o EUR por SEPA). Lleva a la página de
+   * Gestión con esa opción ya elegida; las cuentas y los precios en USD/EUR se
+   * cargan allá, y sin "Pago desde el exterior" prendido en el evento de
+   * Gestión no aparece aunque esté prendida acá.
+   */
+  pago_exterior: boolean;
 }
 
-export type MedioPago = 'mercadopago' | 'transferencia' | 'cripto';
+export type MedioPago = 'mercadopago' | 'transferencia' | 'exterior' | 'cripto';
 
 export const MEDIOS_PAGO: Record<MedioPago, { nombre: string; boton: string; detalle: string }> = {
   mercadopago: {
@@ -69,6 +76,11 @@ export const MEDIOS_PAGO: Record<MedioPago, { nombre: string; boton: string; det
     nombre: 'Transferencia',
     boton: 'Pagar por transferencia',
     detalle: 'Te llevamos a Manso Gestión para pagar. Ahí mismo ves tu QR cuando se confirma la transferencia.',
+  },
+  exterior: {
+    nombre: 'Exterior (USD / EUR)',
+    boton: 'Pay from abroad',
+    detalle: 'Transferencia en dólares (ACH) o euros (SEPA) desde el exterior. Se paga y se confirma en Manso Gestión.',
   },
   cripto: {
     nombre: 'Cripto',
@@ -208,4 +220,5 @@ export const CONFIG_FESTIVAL_VACIA: FestivalConfig = {
   pago_mercadopago: true,
   pago_transferencia: true,
   pago_cripto: false,
+  pago_exterior: false,
 };

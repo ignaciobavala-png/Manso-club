@@ -146,6 +146,11 @@ const es = {
       boton: 'Pagar por transferencia',
       detalle: 'Te llevamos a Manso Gestión para pagar. Ahí mismo ves tu QR cuando se confirma la transferencia.',
     },
+    exterior: {
+      nombre: 'Pay from abroad · USD / EUR',
+      boton: 'Pay from abroad',
+      detalle: 'Outside Argentina? Pay by bank transfer in US dollars (ACH) or euros (SEPA). We take you to Manso Gestión, where you see the price in your currency, the bank details and upload your receipt. Your QR arrives once the payment is confirmed. · ¿Estás fuera de Argentina? Pagá en dólares o euros.',
+    },
     cripto: {
       nombre: 'Cripto',
       boton: 'Pagar con cripto',
@@ -435,6 +440,11 @@ const en: Textos = {
       nombre: 'Bank transfer',
       boton: 'Pay by bank transfer',
       detalle: 'We take you to Manso Gestión to pay. Your QR shows up there once the transfer is confirmed.',
+    },
+    exterior: {
+      nombre: 'Pay from abroad · USD / EUR',
+      boton: 'Pay from abroad',
+      detalle: 'Outside Argentina? Pay by bank transfer in US dollars (ACH) or euros (SEPA). We take you to Manso Gestión, where you see the price in your currency, the bank details and upload your receipt. Your QR arrives once the payment is confirmed.',
     },
     cripto: {
       nombre: 'Crypto',

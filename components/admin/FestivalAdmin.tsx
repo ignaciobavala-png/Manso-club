@@ -265,6 +265,7 @@ export function FestivalAdmin() {
             [
               ['pago_mercadopago', 'Mercado Pago', 'Se confirma solo. Usa la cuenta de MP de la tienda.'],
               ['pago_transferencia', 'Transferencia', 'Lleva a quien compra a Manso Gestión (/registro/blurfestival): ahí transfiere, sube el comprobante y ve su QR. Se confirma en Gestión.'],
+              ['pago_exterior', 'Pago desde el exterior (USD / EUR)', 'Botón "Pay from abroad": lleva a Manso Gestión con la opción Exterior ya elegida. Aparece solo si en Gestión el evento BLUR tiene prendido "Pago desde el exterior" con las cuentas y los precios en USD/EUR cargados.'],
               ['pago_cripto', 'Cripto (USDT en BEP20 o ERC20)', 'Necesita la wallet cargada en Vercel (FESTIVAL_WALLET_EVM). Sin ella no aparece aunque esté prendido.'],
             ] as const
           ).map(([campo, etiqueta, ayuda]) => (

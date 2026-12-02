@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { leerConfig, leerEntradas } from '@/lib/festival';
 import { mediosDePago } from '@/lib/festival-compra';
-import { urlTransferenciaGestion } from '@/lib/gestion-entradas';
+import { urlExteriorGestion, urlTransferenciaGestion } from '@/lib/gestion-entradas';
 import { getCotizacionDolar } from '@/lib/dolar';
 import { TablaTickets } from '@/components/festival/TablaTickets';
 import { EscribeTexto } from '@/components/festival/Escribe';
@@ -31,7 +31,7 @@ export default async function FestivalTickets() {
         <h1 className="fest-rotulo mb-8">
           <EscribeTexto texto={t.tickets.titulo} /><span className="sr-only"> · BLUR Festival</span>
         </h1>
-        <TablaTickets entradas={entradas} aviso={config.aviso} medios={medios} cotizacion={cotizacion} urlTransferencia={urlTransferenciaGestion()} />
+        <TablaTickets entradas={entradas} aviso={config.aviso} medios={medios} cotizacion={cotizacion} urlTransferencia={urlTransferenciaGestion()} urlExterior={urlExteriorGestion()} />
         <p className="mt-12 fest-angosta text-2xl sm:text-3xl leading-tight">
           {t.tickets.yaCompraste}{' '}
           <Link href="/blurfestival/mis-entradas" className="underline decoration-2 underline-offset-4 hover:text-[var(--fest-acento)]">
