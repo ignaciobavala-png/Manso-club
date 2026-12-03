@@ -17,10 +17,12 @@ import type { Idioma } from '@/lib/festival-idioma';
  * producción con estos mismos datos, pero main no la lee.
  *
  * Las imágenes están en Storage (flyers/festival/charlas), no en `public/`:
- * `retrato` es un recorte vertical 4:5 de la placa (`*-vertical.webp`; la diseñadora
- * mandó las piezas con el texto encima, no las fotos sueltas). Las placas
- * enteras también están ahí (`*-placa.webp`) pero la página no las usa: las
- * fotos no se clickean.
+ * `retrato` (`*-completa.webp`, 1080×1350) es la foto limpia de cada uno (zip
+ * "PANEL DE CHARLAS") recortada a 4:5 con el encuadre de la placa, lo más
+ * abierta posible: Ana pidió verlas enteras, sin el primer plano de antes
+ * (`*-vertical.webp`, recorte de la placa, ya no se usa). Las placas enteras
+ * también están (`*-placa.webp`) pero la página no las usa: las fotos no se
+ * clickean.
  */
 
 const STORAGE = 'https://aspnovivoxrkpshltvfi.supabase.co/storage/v1/object/public/flyers/festival/charlas';
@@ -47,7 +49,7 @@ export const CHARLAS: Charla[] = [
     titulo: 'del panóptico al hacktivismo',
     bajada: '¿cómo hackear el sistema que nos observa?',
     texto: 'Emilse es periodista de investigación especializada en tecnología, ciberseguridad e IA, divulgadora y docente.',
-    retrato: `${STORAGE}/emilse-garzon-vertical.webp`,
+    retrato: `${STORAGE}/emilse-garzon-completa.webp`,
     en: {
       titulo: 'from the panopticon to hacktivism',
       bajada: 'how do we hack the system that watches us?',
@@ -59,7 +61,7 @@ export const CHARLAS: Charla[] = [
     nombre: 'Mateo Tiscornia',
     titulo: 'volver a nosotros en tiempos de redes sociales',
     texto: 'Una charla experiencial para mirar de frente qué buscamos en las redes y qué nos perdemos mientras tanto.',
-    retrato: `${STORAGE}/mateo-tiscornia-vertical.webp`,
+    retrato: `${STORAGE}/mateo-tiscornia-completa.webp`,
     en: {
       titulo: 'coming back to ourselves in the age of social media',
       texto: 'An experiential talk to look squarely at what we seek on social media and what we miss along the way.',
@@ -70,7 +72,7 @@ export const CHARLAS: Charla[] = [
     titulo: '¿estamos cultivando espacio para crear?',
     texto:
       'El cuerpo como puerta de entrada, la pausa frente al hacer, y por qué a veces, para crear algo nuevo, primero hay que hacer espacio. Majo es profesora de yoga e instructora de meditación.',
-    retrato: `${STORAGE}/majo-gomez-vertical.webp`,
+    retrato: `${STORAGE}/majo-gomez-completa.webp`,
     en: {
       titulo: 'are we cultivating space to create?',
       texto:
@@ -82,7 +84,7 @@ export const CHARLAS: Charla[] = [
     titulo: 'la gestión cultural como práctica comunicacional',
     texto:
       'Cómo comunicar deja de ser lo que pasa después y se vuelve parte del ADN de un proyecto. Matt es gestor cultural y coordinador artístico de Artlab y MUTEK Argentina.',
-    retrato: `${STORAGE}/matt-cianfo-vertical.webp`,
+    retrato: `${STORAGE}/matt-cianfo-completa.webp`,
     en: {
       titulo: 'cultural management as a communication practice',
       texto:

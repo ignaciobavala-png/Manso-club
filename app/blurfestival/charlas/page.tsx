@@ -71,8 +71,8 @@ export default async function FestivalCharlas() {
                   <Image
                     src={c.retrato}
                     alt={c.nombre}
-                    width={720}
-                    height={900}
+                    width={1080}
+                    height={1350}
                     sizes="(min-width: 640px) 260px, 112px"
                     className="w-full h-full object-cover"
                   />
