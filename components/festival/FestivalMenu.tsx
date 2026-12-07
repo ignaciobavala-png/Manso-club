@@ -37,6 +37,10 @@ export function FestivalMenu() {
   // En el home el botón ya vive en el hero, debajo del lema.
   const enTickets = actual('/blurfestival/tickets');
   const enHome = pathname === '/blurfestival';
+  // Compra rápida (/blurfestival/ya): la tabla está en la misma página, así que
+  // el botón baja hasta ella en vez de cambiar de página. En el QR no va.
+  const enYa = pathname === '/blurfestival/ya';
+  const enQr = pathname.startsWith('/blurfestival/ya/');
 
   return (
     <header className="relative sm:sticky top-0 z-20 bg-[var(--fest-fondo)] flex items-start justify-between gap-4 px-4 py-3 sm:px-5 sm:py-4">
@@ -59,10 +63,10 @@ export function FestivalMenu() {
       <div className="flex items-start gap-5 shrink-0">
       <SelectorIdioma />
       <Link
-        href="/blurfestival/tickets"
+        href={enYa ? '#tickets' : '/blurfestival/tickets'}
         style={{ '--i': SECCIONES.length } as React.CSSProperties}
         className={`fest-menu fest-menu-entra fest-brillo shrink-0 bg-[var(--fest-acento)] text-[var(--fest-fondo)] hover:bg-[var(--fest-texto)] transition-colors text-[18px] sm:text-[17px] leading-[1.3] px-[0.26em] py-2 sm:py-0 fixed right-4 bottom-4 z-30 sm:relative sm:right-auto sm:bottom-auto overflow-hidden ${
-          enHome ? 'hidden' : enTickets ? 'hidden sm:inline-block' : ''
+          enHome || enQr ? 'hidden' : enTickets ? 'hidden sm:inline-block' : ''
         }`}
       >
         {t.menu['/blurfestival/tickets']}

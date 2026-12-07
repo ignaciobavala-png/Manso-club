@@ -194,6 +194,13 @@ página por sección. Todas leen por `lib/festival.ts` (cacheado por request).
 - `/tickets` — tabla de venta (modelo Passline): `en_venta` muestra contador; el
   resto, su estado. Los packs son una fila con `entradas_por_unidad` > 1.
 - `/info` — `festival_faq` en tres columnas.
+- `/ya` — compra rápida, para el QR de los vendedores: video, la misma
+  `TablaTickets`, otro video. `noindex` (para Google está `/tickets`). Los videos
+  están en Storage (`flyers/festival/ya`, pasados a H.264); URLs en
+  `lib/festival-ya.ts`. El segundo video no baja nada hasta que entra en
+  pantalla. `/ya/qr` da el QR (PNG y SVG para imprenta, copiar link, WhatsApp),
+  siempre apuntando a producción. Un solo link para todos: no se mide por
+  vendedor.
 
 Identidad (desde el 04/11, con los recursos de la diseñadora — PDF "BLUR -
 paleta" y `public/blurfestival/marca/`): paleta `#003009` verde profundo (fondo del
