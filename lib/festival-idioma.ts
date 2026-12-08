@@ -115,6 +115,7 @@ const es = {
 
   tickets: {
     titulo: 'Tickets',
+    spam: 'Si ya compraste y no te llegó el mail con las entradas, revisá también la carpeta de spam.',
     yaCompraste: '¿Ya compraste?',
     recuperar: 'Ver las entradas',
     pronto: 'Las entradas se anuncian pronto.',
@@ -415,6 +416,7 @@ const en: Textos = {
 
   tickets: {
     titulo: 'Tickets',
+    spam: "If you already bought and the email with your tickets didn't arrive, check your spam folder too.",
     yaCompraste: 'Already bought?',
     recuperar: 'See your tickets',
     pronto: 'Tickets will be announced soon.',

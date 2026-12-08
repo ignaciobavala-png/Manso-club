@@ -32,7 +32,8 @@ export default async function FestivalTickets() {
           <EscribeTexto texto={t.tickets.titulo} /><span className="sr-only"> · BLUR Festival</span>
         </h1>
         <TablaTickets entradas={entradas} aviso={config.aviso} medios={medios} cotizacion={cotizacion} urlTransferencia={urlTransferenciaGestion()} urlExterior={urlExteriorGestion()} />
-        <p className="mt-12 fest-angosta text-2xl sm:text-3xl leading-tight">
+        <p className="mt-12 mb-3 text-base sm:text-lg leading-snug opacity-80">{t.tickets.spam}</p>
+        <p className="fest-angosta text-2xl sm:text-3xl leading-tight">
           {t.tickets.yaCompraste}{' '}
           <Link href="/blurfestival/mis-entradas" className="underline decoration-2 underline-offset-4 hover:text-[var(--fest-acento)]">
             {t.tickets.recuperar}
