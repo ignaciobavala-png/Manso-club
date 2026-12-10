@@ -48,10 +48,17 @@ export const eventoGestion = () => process.env.FESTIVAL_GESTION_EVENT_ID || null
  * (`/registro/<slug>`), con sus datos de cuenta, comprobante y QR a la vista en
  * `/mi-entrada`. Las órdenes de transferencia ya no se arman en Club. null si
  * falta `GESTION_API_URL`: sin la URL no se ofrece el medio.
+ *
+ * El link que ve el comprador va al dominio público de Gestión
+ * (`GESTION_PUBLIC_URL`, por defecto app.mansoclub.com.ar), no al de la API:
+ * en Vercel `GESTION_API_URL` es el *.vercel.app y trae un salto de línea pegado.
  */
+const GESTION_PUBLIC_DEFAULT = 'https://app.mansoclub.com.ar';
+
 export const urlTransferenciaGestion = (): string | null => {
-  const base = process.env.GESTION_API_URL?.replace(/\/+$/, '');
-  return base ? `${base}/registro/${process.env.FESTIVAL_GESTION_SLUG || 'blur'}` : null;
+  if (!process.env.GESTION_API_URL?.trim()) return null;
+  const base = (process.env.GESTION_PUBLIC_URL?.trim() || GESTION_PUBLIC_DEFAULT).replace(/\/+$/, '');
+  return `${base}/registro/${process.env.FESTIVAL_GESTION_SLUG?.trim() || 'blur'}`;
 };
 
 export const ventaEnGestion = () =>
